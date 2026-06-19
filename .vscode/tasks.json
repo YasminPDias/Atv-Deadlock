@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "C/C++: gcc build active file (WSL)",
+      "command": "wsl",
+      "args": [
+        "gcc",
+        "-g",
+        "${fileBasename}",
+        "-o",
+        "${fileBasenameNoExtension}",
+        "-lpthread"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Compiles the active C file using GCC inside WSL (includes -lpthread)."
+    },
+    {
+      "type": "shell",
+      "label": "C/C++: make build (WSL)",
+      "command": "wsl",
+      "args": [
+        "make"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build",
+      "detail": "Runs make inside the workspace folder in WSL."
+    }
+  ]
+}
